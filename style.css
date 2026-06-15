@@ -1,0 +1,110 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#d8dde0;
+    font-family:Arial, sans-serif;
+}
+
+
+.book{
+    width:320px;
+    height:420px;
+    position:relative;
+    transform:rotate(-18deg);
+}
+
+
+.book::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#e8e8e8;
+    left:10px;
+    top:10px;
+    z-index:0;
+    border-radius:4px;
+}
+
+.book::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#f4f4f4;
+    left:5px;
+    top:5px;
+    z-index:1;
+    border-radius:4px;
+}
+
+
+.cover{
+    position:relative;
+    width:100%;
+    height:100%;
+    z-index:2;
+    border-radius:4px;
+    overflow:hidden;
+
+    background:
+    repeating-linear-gradient(
+        45deg,
+        #d85c5c 0px,
+        #d85c5c 20px,
+        #f2d16b 20px,
+        #f2d16b 40px,
+        #4cae8d 40px,
+        #4cae8d 60px,
+        #7d67d9 60px,
+        #7d67d9 80px
+    );
+}
+
+
+.cover::before{
+    content:"";
+    position:absolute;
+    inset:0;
+
+    background-image:
+    linear-gradient(30deg,
+    rgba(255,255,255,.25) 12%,
+    transparent 12.5%,
+    transparent 87%,
+    rgba(255,255,255,.25) 87.5%),
+    linear-gradient(150deg,
+    rgba(0,0,0,.08) 12%,
+    transparent 12.5%,
+    transparent 87%,
+    rgba(0,0,0,.08) 87.5%);
+
+    background-size:40px 40px;
+}
+
+
+.title-strip{
+    position:absolute;
+    top:150px;
+    left:-20px;
+    width:360px;
+    background:white;
+    padding:18px 0;
+    text-align:center;
+    box-shadow:0 4px 10px rgba(0,0,0,.15);
+}
+
+.title-strip h1{
+    font-size:42px;
+    color:#222;
+    font-family:"Brush Script MT", cursive;
+    font-weight:normal;
+}
